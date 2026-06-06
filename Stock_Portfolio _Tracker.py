@@ -2,7 +2,7 @@ import yfinance as shanfinance
 import csv
 import os
 
-# 📥 Get stock price from GOOGLE Finance
+#Get stock price from GOOGLE Finance
 def get_stock_price(ticker):
     try:
         stock = shanfinance.Ticker(ticker)
@@ -12,7 +12,7 @@ def get_stock_price(ticker):
         print(f"Error fetching data for {ticker}: {e}")
         return 0.0
 
-# 💰 Calculate total portfolio value
+#Calculate total portfolio value
 def calculate_portfolio_value(portfolio):
     total = 0
     details = []
@@ -23,14 +23,14 @@ def calculate_portfolio_value(portfolio):
         total += value
     return total, details
 
-# 📤 Save to TXT
+#Save to TXT
 def save_to_txt(details, total_value, filename="portfolio_value.txt"):
     with open(filename, "w") as file:
         for ticker, shares, price, value in details:
             file.write(f"{ticker}: {shares} shares × ${price:.2f} = ${value:.2f}\n")
         file.write(f"\nTotal Portfolio Value: ${total_value:.2f}\n")
 
-# 📄 Save to CSV
+# Save to CSV
 def save_to_csv(details, total_value, filename="portfolio_value.csv"):
     with open(filename, "w", newline="") as file:
         writer = csv.writer(file)
